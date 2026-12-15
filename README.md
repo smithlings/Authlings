@@ -32,12 +32,12 @@ exercises here are those two questions with a failing test attached.
 
 A few more, finished the way I would:
 
-| The sentence                   | True when                                      | Breaks when                                                    | Where it is here           |
-| ------------------------------ | ---------------------------------------------- | -------------------------------------------------------------- | -------------------------- |
-| SHA-256 is secure              | you need integrity, signatures or HMAC         | you use it on passwords                                        | 02_password_storage        |
-| Follow the RFC                 | you know what each rule is there to stop       | the guarantee spans several modules and nobody owns checking it | 01_foundations, 08_oauth   |
-| Never roll your own crypto     | it means ciphers, hashes and signature schemes | it is read as "never write the policy around them"             | 07_jose                    |
-| If it works, it works          | one module has one job and nobody else relies on its edges | other modules rely on properties nobody wrote down | the `wire` exercises       |
+| The sentence               | True when                                                  | Breaks when                                                     | Where it is here         |
+| -------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------- | ------------------------ |
+| SHA-256 is secure          | you need integrity, signatures or HMAC                     | you use it on passwords                                         | 02_password_storage      |
+| Follow the RFC             | you know what each rule is there to stop                   | the guarantee spans several modules and nobody owns checking it | 01_foundations, 08_oauth |
+| Never roll your own crypto | it means ciphers, hashes and signature schemes             | it is read as "never write the policy around them"              | 07_jose                  |
+| If it works, it works      | one module has one job and nobody else relies on its edges | other modules rely on properties nobody wrote down              | the `wire` exercises     |
 
 The OAuth `state` parameter is the example I keep coming back to, and the
 first exercise is about it. RFC 6749 marks it RECOMMENDED, plenty of login
