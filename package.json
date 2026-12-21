@@ -24,7 +24,7 @@
 		"@cedar-policy/cedar-wasm": "^4.15.0",
 		"@simplewebauthn/server": "^14.2.0",
 		"@types/node": "^26.6.12",
-		"fast-check": "^4.11.0",
+		"fast-check": "^5.0.1",
 		"jose": "^6.3.1",
 		"lefthook": "^2.3.2",
 		"oauth4webapi": "^3.8.9",
