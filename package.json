@@ -22,7 +22,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
 		"@cedar-policy/cedar-wasm": "^4.15.0",
-		"@simplewebauthn/server": "^14.2.0",
+		"@simplewebauthn/server": "^14.2.1",
 		"@types/node": "^26.6.12",
 		"fast-check": "^4.11.0",
 		"jose": "^6.3.1",
