@@ -29,6 +29,6 @@
 		"lefthook": "^2.3.2",
 		"oauth4webapi": "^3.8.9",
 		"openid-client": "^6.9.1",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }
