@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createClock } from "./clock.ts";
 
 const start = Date.UTC(2026, 0, 1);
@@ -90,8 +90,8 @@ test("two clocks do not share time", () => {
 	assert.equal(b.now(), start);
 });
 
-test("after any sequence of advances the clock reads the start plus their sum, and never goes back", () => {
-	fc.assert(
+test("after any sequence of advances the clock reads the start plus their sum, and never goes back", async () => {
+	await fc.assert(
 		fc.property(fc.nat({ max: 2 ** 40 }), fc.array(fc.nat({ max: 2 ** 32 })), (from, steps) => {
 			const clock = createClock(from);
 			let last = clock.now();

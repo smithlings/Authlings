@@ -20,15 +20,15 @@
 		"prepare": "lefthook install"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.11",
-		"@cedar-policy/cedar-wasm": "^4.15.0",
-		"@simplewebauthn/server": "^14.2.0",
+		"@biomejs/biome": "^2.6.12",
+		"@cedar-policy/cedar-wasm": "^4.16.0",
+		"@simplewebauthn/server": "^14.2.1",
 		"@types/node": "^26.6.12",
-		"fast-check": "^4.11.0",
+		"fast-check": "^5.0.1",
 		"jose": "^6.3.1",
-		"lefthook": "^2.3.2",
+		"lefthook": "^2.3.3",
 		"oauth4webapi": "^3.8.9",
 		"openid-client": "^6.9.1",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }

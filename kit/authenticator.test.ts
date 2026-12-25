@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, createPublicKey, verify as nodeVerify } from "node:crypto";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
 	type Assertion,
 	type AuthenticatorDataFields,
@@ -806,8 +806,8 @@ test("serializeClientData writes members in the fixed order and escapes as CCDTo
 	);
 });
 
-test("property: serializeClientData is valid JSON whose members read back, for any text origin without lone surrogates", () => {
-	fc.assert(
+test("property: serializeClientData is valid JSON whose members read back, for any text origin without lone surrogates", async () => {
+	await fc.assert(
 		fc.property(fc.string({ unit: "binary" }), fc.uint8Array({ maxLength: 40 }), fc.boolean(), (origin, challengeBytes, crossOrigin) => {
 			const bytes = serializeClientData({ type: "webauthn.get", challenge: new Uint8Array(challengeBytes), origin, crossOrigin });
 			const text = decoder.decode(bytes);
@@ -836,8 +836,8 @@ test("base64url has no padding, and decoding refuses everything but the canonica
 	assert.deepEqual(fromBase64url("AA"), Uint8Array.of(0));
 });
 
-test("property: base64url round-trips and matches node's encoding", () => {
-	fc.assert(
+test("property: base64url round-trips and matches node's encoding", async () => {
+	await fc.assert(
 		fc.property(fc.uint8Array({ maxLength: 100 }), (input) => {
 			const bytes = new Uint8Array(input);
 			const text = toBase64url(bytes);
@@ -848,8 +848,8 @@ test("property: base64url round-trips and matches node's encoding", () => {
 	);
 });
 
-test("property: base64url text that decodes is the canonical encoding of what it decodes to", () => {
-	fc.assert(
+test("property: base64url text that decodes is the canonical encoding of what it decodes to", async () => {
+	await fc.assert(
 		fc.property(
 			fc.string({ unit: fc.constantFrom(..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_=+/ \n"), maxLength: 12 }),
 			(text) => {
@@ -925,8 +925,8 @@ function derInteger(bytes: Bytes): Bytes {
 	return concat(Uint8Array.of(0x02, body.length), body);
 }
 
-test("property: any r and s up to 32 bytes round-trip through an independent DER encoder", () => {
-	fc.assert(
+test("property: any r and s up to 32 bytes round-trip through an independent DER encoder", async () => {
+	await fc.assert(
 		fc.property(fc.uint8Array({ minLength: 32, maxLength: 32 }), fc.uint8Array({ minLength: 32, maxLength: 32 }), (r, s) => {
 			const body = concat(derInteger(new Uint8Array(r)), derInteger(new Uint8Array(s)));
 			const der = concat(Uint8Array.of(0x30, body.length), body);
@@ -936,8 +936,8 @@ test("property: any r and s up to 32 bytes round-trip through an independent DER
 	);
 });
 
-test("property: random bytes are either refused or give exactly size * 2 bytes", () => {
-	fc.assert(
+test("property: random bytes are either refused or give exactly size * 2 bytes", async () => {
+	await fc.assert(
 		fc.property(fc.uint8Array({ maxLength: 80 }), (garbage) => {
 			try {
 				assert.equal(ecdsaDerToRaw(new Uint8Array(garbage), 32).length, 64);

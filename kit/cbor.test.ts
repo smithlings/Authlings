@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { type Bytes, CborError, type CborErrorCode, type CborValue, decodeCbor, decodeCborPrefix, encodeCbor, MAX_DEPTH } from "./cbor.ts";
 
 const LIMITS = { maxBytes: 4096 };
@@ -410,8 +410,8 @@ function normalize(value: CborValue): CborValue {
 	return value === 0 ? 0 : value;
 }
 
-test("property: decode(encode(value)) is the value, and the encoding is stable", () => {
-	fc.assert(
+test("property: decode(encode(value)) is the value, and the encoding is stable", async () => {
+	await fc.assert(
 		fc.property(valueArbitrary(MAX_DEPTH), (value) => {
 			const encoded = encodeCbor(value);
 			const decoded = decodeCbor(encoded, { maxBytes: encoded.length });
@@ -424,8 +424,8 @@ test("property: decode(encode(value)) is the value, and the encoding is stable",
 	);
 });
 
-test("property: cutting an encoding short is always refused as truncated", () => {
-	fc.assert(
+test("property: cutting an encoding short is always refused as truncated", async () => {
+	await fc.assert(
 		fc.property(valueArbitrary(MAX_DEPTH), fc.nat(), (value, cut) => {
 			const encoded = encodeCbor(value);
 			const prefix = encoded.subarray(0, cut % encoded.length);
@@ -438,8 +438,8 @@ test("property: cutting an encoding short is always refused as truncated", () =>
 	);
 });
 
-test("property: any byte appended to a complete encoding is refused as trailing", () => {
-	fc.assert(
+test("property: any byte appended to a complete encoding is refused as trailing", async () => {
+	await fc.assert(
 		fc.property(valueArbitrary(MAX_DEPTH), fc.nat({ max: 255 }), (value, extra) => {
 			const encoded = encodeCbor(value);
 			const longer = new Uint8Array(encoded.length + 1);
@@ -454,8 +454,8 @@ test("property: any byte appended to a complete encoding is refused as trailing"
 	);
 });
 
-test("property: garbage either throws a CborError or is already in canonical form", () => {
-	fc.assert(
+test("property: garbage either throws a CborError or is already in canonical form", async () => {
+	await fc.assert(
 		fc.property(fc.uint8Array({ maxLength: 64 }), (garbage) => {
 			const bytes = new Uint8Array(garbage);
 			let decoded: CborValue;
@@ -471,8 +471,8 @@ test("property: garbage either throws a CborError or is already in canonical for
 	);
 });
 
-test("property: one flipped bit in an encoding is refused or still canonical", () => {
-	fc.assert(
+test("property: one flipped bit in an encoding is refused or still canonical", async () => {
+	await fc.assert(
 		fc.property(valueArbitrary(MAX_DEPTH), fc.nat(), fc.nat({ max: 7 }), (value, position, bit) => {
 			const bytes = encodeCbor(value);
 			const index = position % bytes.length;

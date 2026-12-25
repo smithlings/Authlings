@@ -531,13 +531,13 @@ All are dev dependencies. Each is under its own licence.
 
 | Package                                                                | Version | Used in                                  | Licence           |
 | ---------------------------------------------------------------------- | ------- | ---------------------------------------- | ----------------- |
-| [typescript](https://github.com/microsoft/TypeScript)                  | 7.0.2   | every exercise (type checking)           | Apache-2.0        |
+| [typescript](https://github.com/microsoft/TypeScript)                  | 7.1.2   | every exercise (type checking)           | Apache-2.0        |
 | [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped)      | 26.6.12 | every exercise                           | MIT               |
 | [jose](https://github.com/panva/jose)                                  | 6.3.1   | 07_jose capstone                         | MIT               |
 | [openid-client](https://github.com/panva/openid-client)                | 6.9.1   | 08_oauth and 09_openid_connect capstones | MIT               |
 | [oauth4webapi](https://github.com/panva/oauth4webapi)                  | 3.8.9   | 10_sender_constraint capstone            | MIT               |
-| [@simplewebauthn/server](https://github.com/MasterKale/SimpleWebAuthn) | 14.2.0  | 11_webauthn capstone                     | MIT               |
-| [@cedar-policy/cedar-wasm](https://github.com/cedar-policy/cedar)      | 4.15.0  | 12_authorization capstone                | Apache-2.0        |
-| [fast-check](https://github.com/dubzzz/fast-check)                     | 4.11.0  | runner and kit tests                     | MIT               |
-| [@biomejs/biome](https://github.com/biomejs/biome)                     | 2.6.11  | formatting and linting the repo          | MIT OR Apache-2.0 |
-| [lefthook](https://github.com/evilmartians/lefthook)                   | 2.3.2   | git hooks                                | MIT               |
+| [@simplewebauthn/server](https://github.com/MasterKale/SimpleWebAuthn) | 14.2.1  | 11_webauthn capstone                     | MIT               |
+| [@cedar-policy/cedar-wasm](https://github.com/cedar-policy/cedar)      | 4.16.0  | 12_authorization capstone                | Apache-2.0        |
+| [fast-check](https://github.com/dubzzz/fast-check)                     | 5.0.1   | runner and kit tests                     | MIT               |
+| [@biomejs/biome](https://github.com/biomejs/biome)                     | 2.6.12  | formatting and linting the repo          | MIT OR Apache-2.0 |
+| [lefthook](https://github.com/evilmartians/lefthook)                   | 2.3.3   | git hooks                                | MIT               |

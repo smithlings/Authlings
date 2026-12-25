@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createPublicKey, verify as nodeVerify, type webcrypto } from "node:crypto";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { ed25519KeyPair, es256KeyPair, hs256Key, ps256KeyPair, rs256KeyPair } from "./keys.ts";
 
 const encoder = new TextEncoder();
@@ -95,7 +95,7 @@ for (const c of pairs) {
 		const { privateKey, publicKey } = await c.make();
 		const nodeKey = createPublicKey({ key: await crypto.subtle.exportKey("jwk", publicKey), format: "jwk" });
 		await fc.assert(
-			fc.asyncProperty(fc.uint8Array({ maxLength: 256 }), fc.nat(), async (message, at) => {
+			fc.property(fc.uint8Array({ maxLength: 256 }), fc.nat(), async (message, at) => {
 				const signature = new Uint8Array(await crypto.subtle.sign(c.sign, privateKey, message));
 				assert.equal(await crypto.subtle.verify(c.sign, publicKey, signature, message), true);
 				assert.equal(nodeVerify(c.node.algorithm, message, { key: nodeKey, ...c.node }, signature), true);

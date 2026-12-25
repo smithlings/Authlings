@@ -55,10 +55,10 @@ after, and no list can hand it to you.
 - Node 26 or later (I run 26.15). Node runs the `.ts` files directly, so
   there is no build step.
 - Network access once, for `npm install`. The dev dependencies are
-  TypeScript 7.0.2, Biome 2.6.11, fast-check 4.11.0 and lefthook 2.3.2,
+  TypeScript 7.1.2, Biome 2.6.12, fast-check 5.0.1 and lefthook 2.3.3,
   plus the libraries the capstone exercises configure: jose 6.3.1,
-  openid-client 6.9.1, oauth4webapi 3.8.9, @simplewebauthn/server 14.2.0
-  and @cedar-policy/cedar-wasm 4.15.0. The exercises themselves never touch
+  openid-client 6.9.1, oauth4webapi 3.8.9, @simplewebauthn/server 14.2.1
+  and @cedar-policy/cedar-wasm 4.16.0. The exercises themselves never touch
   the network.
 
 ## Usage

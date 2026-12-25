@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
 	Browser,
 	CookieJar,
@@ -121,8 +121,8 @@ test("parseSetCookie keeps empty and unknown attributes for the jar to ignore", 
 	]);
 });
 
-test("property: parseSetCookie never throws, and names and values carry no ; and no outer whitespace", () => {
-	fc.assert(
+test("property: parseSetCookie never throws, and names and values carry no ; and no outer whitespace", async () => {
+	await fc.assert(
 		fc.property(fc.string({ unit: "binary" }), (input) => {
 			const parsed = parseSetCookie(input);
 			if (parsed === undefined) return;
@@ -135,10 +135,10 @@ test("property: parseSetCookie never throws, and names and values carry no ; and
 	);
 });
 
-test("property: a token name and a cookie-octet value survive parsing unchanged", () => {
+test("property: a token name and a cookie-octet value survive parsing unchanged", async () => {
 	const token = fc.stringMatching(/^[!#$%&'*+\-.^_`|~0-9A-Za-z]{1,20}$/);
 	const octets = fc.stringMatching(/^[!#-+\--:<-[\]-~]{0,40}$/);
-	fc.assert(
+	await fc.assert(
 		fc.property(token, octets, (name, value) => {
 			const parsed = parseSetCookie(`${name}=${value}; Path=/`);
 			assert.equal(parsed?.name, name);
@@ -195,8 +195,8 @@ test("parseCookieDate refuses missing parts and out-of-range fields", () => {
 	assert.equal(parseCookieDate("29 Feb 2028 00:00:00"), Date.UTC(2028, 1, 29));
 });
 
-test("property: every date written by toUTCString parses back to its second", () => {
-	fc.assert(
+test("property: every date written by toUTCString parses back to its second", async () => {
+	await fc.assert(
 		fc.property(fc.date({ min: new Date(Date.UTC(1601, 0, 1)), max: new Date(Date.UTC(9999, 11, 31)), noInvalidDate: true }), (date) => {
 			assert.equal(parseCookieDate(date.toUTCString()), Math.floor(date.getTime() / 1000) * 1000);
 		}),
@@ -242,9 +242,9 @@ test("pathMatches: equal, a prefix ending in /, or a prefix followed by /", () =
 	assert.ok(!pathMatches("/", "/admin"));
 });
 
-test("property: a path matches itself, its ancestors at / boundaries, and / matches every path", () => {
+test("property: a path matches itself, its ancestors at / boundaries, and / matches every path", async () => {
 	const segment = fc.stringMatching(/^[a-z0-9._-]{1,8}$/);
-	fc.assert(
+	await fc.assert(
 		fc.property(fc.array(segment, { minLength: 1, maxLength: 5 }), fc.nat(), (segments, cut) => {
 			const path = `/${segments.join("/")}`;
 			const ancestor = `/${segments.slice(0, cut % segments.length).join("/")}`;
@@ -256,9 +256,9 @@ test("property: a path matches itself, its ancestors at / boundaries, and / matc
 	);
 });
 
-test("property: a host domain-matches every domain made of its trailing labels and nothing longer", () => {
+test("property: a host domain-matches every domain made of its trailing labels and nothing longer", async () => {
 	const label = fc.stringMatching(/^[a-z][a-z0-9-]{0,6}$/);
-	fc.assert(
+	await fc.assert(
 		fc.property(fc.array(label, { minLength: 2, maxLength: 5 }), fc.nat(), (labels, cut) => {
 			const host = labels.join(".");
 			const domain = labels.slice(cut % labels.length).join(".");
@@ -635,10 +635,10 @@ test("SameSite delivery: Strict only same-site; Lax and Default also on cross-si
 	assert.equal(get(j, APP, { sameSite: false, topLevelNavigation: true, method: "GET", api: "script" }), "none=1");
 });
 
-test("property: the jar never stores a __Host- cookie that is shared, insecure or path-scoped", () => {
+test("property: the jar never stores a __Host- cookie that is shared, insecure or path-scoped", async () => {
 	const attribute = fc.constantFrom("Secure", "Path=/", "Path=/a", "Domain=example.com", "HttpOnly", "SameSite=Lax", "Max-Age=60");
 	const prefix = fc.constantFrom("__Host-", "__host-", "__HOST-", "__Secure-", "__secure-", "");
-	fc.assert(
+	await fc.assert(
 		fc.property(prefix, fc.array(attribute, { maxLength: 6 }), fc.boolean(), (p, attributes, https) => {
 			const { jar: j } = jar();
 			const url = https ? APP : "http://app.example.com";
@@ -655,10 +655,10 @@ test("property: the jar never stores a __Host- cookie that is shared, insecure o
 	);
 });
 
-test("property: whatever is stored is returned to a request on its own host and path", () => {
+test("property: whatever is stored is returned to a request on its own host and path", async () => {
 	const name = fc.stringMatching(/^[a-z]{1,8}$/);
 	const value = fc.stringMatching(/^[A-Za-z0-9]{0,8}$/);
-	fc.assert(
+	await fc.assert(
 		fc.property(name, value, fc.boolean(), fc.boolean(), (n, v, secure, httpOnly) => {
 			const { jar: j } = jar();
 			const outcome = j.receive(`${n}=${v}; Path=/${secure ? "; Secure" : ""}${httpOnly ? "; HttpOnly" : ""}`, source(APP));
