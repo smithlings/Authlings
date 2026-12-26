@@ -1,8 +1,7 @@
 # Writing an exercise
 
-An exercise is a small piece of auth code that is wrong in the one place a
-standard closes a hole. The learner fixes it, and a test proves the fix
-closes that hole.
+An exercise is a small piece of auth code that breaks one rule of a standard.
+The learner fixes it, and a test sends the attack to check the fix.
 
 ## Layout
 
@@ -147,12 +146,11 @@ wrong test. `verify shipped` reports each of these as a bug:
 - the first failure does not contain the declared text (it prints both);
 - a test file is missing from the solution or differs from it.
 
-An exercise broken in two places usually shows up as the third item, which
-is the point of the rule.
+An exercise broken in two places usually shows up as the fourth item.
 
 ## Five kinds of exercise
 
-Most are fix. The other four exist because the "why" is the subject.
+Most are fix.
 
 | Kind   | The learner                                           | Checked by                                                      |
 | ------ | ----------------------------------------------------- | --------------------------------------------------------------- |
@@ -190,7 +188,7 @@ Most are fix. The other four exist because the "why" is the subject.
   claim about the library against the installed version's source.
 - The last exercise is `NN_mixed_<topic>`. It uses this chapter and at
   least one earlier one.
-- The chapter README has three parts: the story of the chapter in one
+- The chapter README has three parts: the background of the chapter in one
   paragraph, the specs it cites with the status of each from
   [spec-status.md](spec-status.md), and one "In real code" line naming the
   library people use for this in production and what it still leaves to
