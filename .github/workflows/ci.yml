@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: lint
+        run: npx biome ci
+      - name: typecheck the runner and kit
+        run: npm run typecheck
+      - name: runner and kit tests
+        run: npm test
+      - name: solutions pass
+        run: node runner/main.ts verify solutions
+      - name: exercises fail as shipped, each for its declared reason
+        run: node runner/main.ts verify shipped
+      - name: install ripgrep
+        if: runner.os == 'Linux'
+        run: sudo apt-get install --yes ripgrep
+      - name: ASCII only, except RFC data copied verbatim into kit/vectors
+        if: runner.os == 'Linux'
+        # rg exits 1 when nothing matches, which is the only passing result.
+        run: |
+          status=0
+          rg --line-number --hidden --glob '!.git' --glob '!kit/vectors/rfc*.ts' '[^\x00-\x7F]' . || status=$?
+          test "$status" -eq 1
